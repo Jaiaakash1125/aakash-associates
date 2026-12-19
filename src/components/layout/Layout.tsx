@@ -4,6 +4,7 @@ import { Header } from './Header';
 import { Footer } from './Footer';
 import { WhatsAppButton } from '../ui/WhatsAppButton';
 import { CONTACT, WHATSAPP_MESSAGES } from '../../data/contact';
+import { RECRUITMENT_CONTACT } from '../../data/careers';
 
 interface LayoutProps {
   children: ReactNode;
@@ -12,6 +13,12 @@ interface LayoutProps {
 // Context-aware WhatsApp config per page
 function useWhatsAppConfig() {
   const { pathname } = useLocation();
+  if (pathname.startsWith('/careers')) {
+    return {
+      phone: RECRUITMENT_CONTACT.whatsapp,
+      message: RECRUITMENT_CONTACT.whatsappMessage,
+    };
+  }
   if (pathname.startsWith('/training')) {
     return { phone: CONTACT.training.whatsapp, message: WHATSAPP_MESSAGES.training };
   }

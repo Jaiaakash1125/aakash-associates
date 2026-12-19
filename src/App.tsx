@@ -7,6 +7,7 @@ import { ServicesPage } from './pages/ServicesPage';
 import { TrainingPage } from './pages/TrainingPage';
 import { EnquirePage } from './pages/EnquirePage';
 import { ContactPage } from './pages/ContactPage';
+import { CareersPage } from './pages/CareersPage';
 
 // Scroll to top on route change
 function ScrollToTop() {
@@ -17,20 +18,46 @@ function ScrollToTop() {
   return null;
 }
 
-// Per-page SEO title update
+// Per-page SEO metadata update
+const SITE_URL = 'https://www.aakashassociates.net.in';
+const DEFAULT_DESCRIPTION =
+  'Aakash Associates provides professional accounting, GST, TDS, PF & ESI services and practical Tally, GST & taxation training in Ambattur Industrial Estate, Chennai – 600058.';
+
 const PAGE_TITLES: Record<string, string> = {
   '/': 'Aakash Associates | Accounts & Taxation Services and Training Centre, Chennai',
   '/about': 'About Us | Aakash Associates | Chennai',
   '/services': 'Accounting & Taxation Services | Aakash Associates | Chennai',
   '/training': 'Accounts & GST Training Centre | Aakash Associates | Chennai',
+  '/careers': 'Junior Accountant Jobs in Chennai | Aakash Associates',
   '/enquire': 'Register / Enquire | Aakash Associates',
   '/contact': 'Contact | Aakash Associates | Chennai',
+};
+
+const PAGE_DESCRIPTIONS: Record<string, string> = {
+  '/careers':
+    'Aakash Associates is hiring a Junior Accountant in Ambattur, Chennai. Basic accounting knowledge and own two-wheeler required. Call or apply via WhatsApp.',
 };
 
 function PageTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = PAGE_TITLES[pathname] ?? PAGE_TITLES['/'];
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    document.title = PAGE_TITLES[normalizedPath] ?? PAGE_TITLES['/'];
+
+    const description = PAGE_DESCRIPTIONS[normalizedPath] ?? DEFAULT_DESCRIPTION;
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', description);
+    }
+
+    const canonicalUrl = `${SITE_URL}${normalizedPath === '/' ? '/' : normalizedPath}`;
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
   }, [pathname]);
   return null;
 }
@@ -46,6 +73,7 @@ function AppRoutes() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/training" element={<TrainingPage />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/enquire" element={<EnquirePage />} />
           <Route path="/contact" element={<ContactPage />} />
           {/* 404 fallback */}

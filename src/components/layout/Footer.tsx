@@ -45,6 +45,7 @@ export function Footer() {
               { label: 'About Us', to: '/about' },
               { label: 'Services', to: '/services' },
               { label: 'Training', to: '/training' },
+              { label: 'Careers', to: '/careers' },
               { label: 'Register / Enquire', to: '/enquire' },
               { label: 'Contact', to: '/contact' },
             ].map((l) => (
